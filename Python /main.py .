@@ -1,0 +1,87 @@
+
+while True:
+    print("\n===== MENU =====")
+    print("1. Calculator")
+    print("2. Temperature Converter")
+    print("3. Student Grades")
+    print("0. Exit")
+
+    choice = input("Choose a task: ")
+
+    # TASK 1: Calculator
+    if choice == "1":
+        num1 = float(input("Enter first number: "))
+        num2 = float(input("Enter second number: "))
+
+        operation = input("Choose operation (+, -, *, /): ")
+
+        if operation == "+":
+            result = num1 + num2
+        elif operation == "-":
+            result = num1 - num2
+        elif operation == "*":
+            result = num1 * num2
+        elif operation == "/":
+            if num2 != 0:
+                result = num1 / num2
+            else:
+                print("Cannot divide by zero!")
+                continue
+        else:
+            print("Invalid operation!")
+            continue
+
+        print("Result:", result)
+
+    # TASK 2: Temperature Converter
+    elif choice == "2":
+        direction = input("Convert C to F or F to C? ")
+
+        temperature = float(input("Enter temperature: "))
+
+        if direction.upper() == "C":
+            result = temperature * 1.8 + 32
+            print(f"{temperature}°C = {result}°F")
+
+        elif direction.upper() == "F":
+            result = (temperature - 32) / 1.8
+            print(f"{temperature}°F = {result}°C")
+
+        else:
+            print("Invalid conversion!")
+
+    # TASK 3: Student Grades
+    elif choice == "3":
+        count = int(input("How many grades? "))
+
+        if count <= 0:
+            print("Enter a positive number!")
+            continue
+
+        total = 0
+
+        for i in range(count):
+            grade = float(input(f"Enter grade {i + 1} (1-6): "))
+
+            if grade < 1 or grade > 6:
+                print("Invalid grade!")
+                break
+
+            total += grade
+
+        else:
+            average = total / count
+
+            print(f"Average: {average:.2f}")
+
+            if average >= 3.0:
+                print("Student passed.")
+            else:
+                print("Student failed.")
+
+    elif choice == "0":
+        print("Goodbye!")
+        break
+
+    else:
+        print("Invalid menu choice!")
